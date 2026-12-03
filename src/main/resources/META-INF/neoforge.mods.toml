@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "ytluckyblocks"
+version = "1.0.0"
+displayName = "YouTuber's Lucky Blocks"
+authors = "thvardhan, spikespaz (original mod); personal-use port to NeoForge 1.21.1"
+description = '''
+RNG lucky blocks for every YouTuber. Personal-use port of the 1.9.4 mod to NeoForge 1.21.1.
+'''
+
+[[dependencies.ytluckyblocks]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.ytluckyblocks]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"

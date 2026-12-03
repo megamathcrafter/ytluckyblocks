@@ -1,0 +1,34 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = neo_version
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// The textures/models/lang live in one archive (resources-pack.zip) so the repo stays small.
+// It is unpacked automatically on every build.
+def unpackAssets = tasks.register('unpackAssets', Copy) {
+    from zipTree(file('resources-pack.zip'))
+    into layout.buildDirectory.dir('unpacked-resources')
+}
+sourceSets.main.resources.srcDir(unpackAssets)
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
