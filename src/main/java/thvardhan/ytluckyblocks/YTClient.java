@@ -9,25 +9,25 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /** Client side: draws every YouTuber mob with the standard biped model and its own 64x32 skin. */
-@EventBusSubscriber(modid = YTLuckyBlocks.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class YTClient {
     private YTClient() {}
+
+    public static void register(IEventBus modEventBus) {
+        modEventBus.addListener(YTClient::layers);
+        modEventBus.addListener(YTClient::renderers);
+    }
 
     public static final ModelLayerLocation LAYER =
         new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(YTLuckyBlocks.MODID, "youtuber_mob"), "main");
 
-    @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(LAYER, () -> LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 32));
     }
 
-    @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         for (YTMobs.Def d : YTMobs.DEFS) {
             event.registerEntityRenderer(YTMobs.TYPES.get(d.id()).get(), ctx -> new Renderer(ctx, d));

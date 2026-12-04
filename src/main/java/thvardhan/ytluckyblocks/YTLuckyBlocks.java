@@ -1,7 +1,9 @@
 package thvardhan.ytluckyblocks;
 
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
 
 /** Port of "YouTuber's Lucky Blocks" (thvardhan) to NeoForge 1.21.1. Personal use only. */
 @Mod(YTLuckyBlocks.MODID)
@@ -17,5 +19,8 @@ public class YTLuckyBlocks {
         YTMobs.ENTITIES.register(modEventBus);
         modEventBus.addListener(YTMobs::registerAttributes);
         modEventBus.addListener(YTMobs::registerSpawnPlacements);
+        if (FMLEnvironment.dist == Dist.CLIENT) {
+            YTClient.register(modEventBus);
+        }
     }
 }
