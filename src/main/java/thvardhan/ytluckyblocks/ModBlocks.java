@@ -66,6 +66,6 @@ public class ModBlocks {
     }
 
     private static BlockBehaviour.Properties props() {
-        return BlockBehaviour.Properties.of().strength(2.0F, 10.0F).sound(SoundType.STONE);
+        return BlockBehaviour.Properties.of().strength(2.0F, 10.0F).sound(SoundType.STONE).noOcclusion();
     }
 }

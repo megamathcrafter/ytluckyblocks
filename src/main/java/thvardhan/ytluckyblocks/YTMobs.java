@@ -9,6 +9,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -89,6 +93,15 @@ public final class YTMobs {
         for (Def d : DEFS) {
             event.put(TYPES.get(d.id()).get(), YouTuberMob.attributes(d.health(), d.speed(), d.damage(), d.follow(), d.kb()).build());
         }
+    }
+
+    /** The LuckyMob spawns naturally only on the surface of deserts at night (the biome is set in the biome_modifier data file). */
+    public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
+        event.register(TYPES.get("LuckyMob").get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            (type, level, reason, pos, random) ->
+                Monster.checkMonsterSpawnRules(type, level, reason, pos, random)
+                    && level.getLevel().isNight() && level.canSeeSky(pos),
+            RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 
     /** Creates the mob with the given old class id (e.g. "DanTDM"), already named like the original. */

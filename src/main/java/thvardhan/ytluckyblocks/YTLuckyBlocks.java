@@ -16,5 +16,6 @@ public class YTLuckyBlocks {
         ModTabs.TABS.register(modEventBus);
         YTMobs.ENTITIES.register(modEventBus);
         modEventBus.addListener(YTMobs::registerAttributes);
+        modEventBus.addListener(YTMobs::registerSpawnPlacements);
     }
 }
